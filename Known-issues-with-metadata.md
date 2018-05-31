@@ -1,6 +1,6 @@
 # IHEC
 
-## Multiple "big_data_url" records.
+## Multiple "big_data_url" records
 Most of the "browser" entries contain single "big_data_url" per entry, e.g.: 
 ```json
         "browser": {
@@ -41,5 +41,5 @@ But some of them actually contain multiple URLs there:
 
 This adds complexity to the conversion between JSON and GSuite. 
 
-## Attributes duplication.
+## Attributes duplication
 Some attributes are duplicated, e.g. the name of the attribute is capitalized ("donor_age" and "DONOR_AGE" under the "sample_data" section).
