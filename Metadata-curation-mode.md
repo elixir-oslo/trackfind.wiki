@@ -1,7 +1,7 @@
 ## Sep 26, 2018
 ### Present: Dmytro, Sveinung
 
-We are going to have two versions: version of raw datasets and version of basic datasets (built by applying attribute mappings), but this versions are not exposed to the end-user. Instead we expose "combined" version, which is some kind of concatenation of those two, e.g. `1:2`, where `1` stands for raw dataset version and `2` for basic dataset version. Also there should be a concept of missing version (only for basic datasets), for instance, of mappings were not applied. Then we should introduce some kind of a placeholder e.g. `1:-`.
+We are going to have two versions: a version of raw datasets and version of basic datasets (built by applying attribute mappings), but these versions are not exposed to the end-user. Instead, we expose "combined" version, which is some kind of concatenation of those two, e.g. `1:2`, where `1` stands for raw dataset version and `2` for basic dataset version. The enumeration starts with `1` and if the dataset is absent, then it's `0`, e.g. `1:0`. 
 
 ## Aug 23, 2018, Skype session 
 ### Present: Dmytro, Sveinung
