@@ -1,7 +1,7 @@
 ## Sep 26, 2018
 ### Present: Dmytro, Sveinung
 
-We are going to have two versions: a version of raw datasets and version of basic datasets (built by applying attribute mappings), but these versions are not exposed to the end-user. Instead, we expose "combined" version, which is some kind of concatenation of those two, e.g. `1-2`, where `1` stands for raw dataset version and `2` for basic dataset version. The enumeration starts with `1` and if the dataset is absent, then it's `0`, e.g. `1-0`. 
+We are going to have three versions: a version of the raw content, version of curation and a version of standardized content (built by applying attribute mappings), but these versions are not exposed to the end-user. Instead, we expose "combined" version, which is some kind of concatenation of those three, e.g. `1-2-3`, where `1` stands for raw content version, `2` for curated content version and `3` for standardized content version. The enumeration starts with `0` and for the raw content, it means the first version of it, for the curated content it means "no curation" (content as is) and for the standardized version it means no standardization (standardized content is absent). 
 
 ## Aug 23, 2018, Skype session 
 ### Present: Dmytro, Sveinung
