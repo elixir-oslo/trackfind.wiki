@@ -1,3 +1,6 @@
+## Apr 9, 2019
+### Present: Dmytro, Sveinung
+
 # Crawling
 1. When we crawl data, we store it as is, potentially multiple object-types (e.g. "dataset" and "sample" in IHEC). Object-types should be distinguished ("raw" vs. "standard") using some indicator (maybe boolean flag). 
 
@@ -13,9 +16,9 @@
 # References
 1. We have a table for references.
 2. References table contains 4 columns: "from object-type", "from attribute", "to object-type", "to attribute".
+3. _Should we version references?_
 
-# Mapping
+# Process of mapping
 1. We use the same table for raw data and standard data. All object-types are there.
 2. We use table per hub.
 3. 
-
