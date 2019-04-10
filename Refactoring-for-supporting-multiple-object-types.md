@@ -22,9 +22,15 @@
 1. We use the same table for raw data and standard data. All object-types objects are there.
 2. We generate a list of sets of all connected object-types (based upon the `tf_references` table). Users select one of those clusters to be used as an input to the script. 
 
+# Versioning of metadata (references, mappings, etc.)
+1. Metadata will be also versioned. Versions live in the same table (`tf_versions`). 
+2. Every time we change a state of data, we copy the metadata and mark it with a new state's version.
+3. If we change metadata, we don't change the version within one state.
+
 # TrackFind object-type
 1. Contains some TrackFind-related metadata, e.g. version, references, etc.
 2. The version is not injected to objects anymore. 
 
 # Search
-1. The result of the search is an array of `SearchResult` objects that will contain a map of object-types to objects.
+1. The search will be also based on selecting a cluster (default cluster is a cluster with tracks if any).
+2. The result of the search is an array of `SearchResult` objects that will contain a map of object-types to objects.
