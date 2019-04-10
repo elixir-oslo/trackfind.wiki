@@ -19,9 +19,8 @@
 3. _Should we version references?_
 
 # Process of mapping
-1. We use the same table for raw data and standard data. All object-types are there.
-2. We use table per hub.
-3. 
+1. We use the same table for raw data and standard data. All object-types objects are there.
+2. We generate a list of sets of all connected object-types (based upon the `tf_references` table). Users select one of those clusters to be used as an input to the script. 
 
 # TrackFind object-type
 1. Contains some TrackFind-related metadata, e.g. version, references, etc.
