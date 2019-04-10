@@ -1,4 +1,4 @@
-## Apr 9, 2019
+## Apr 9-10, 2019
 ### Present: Dmytro, Sveinung
 
 # Crawling
@@ -34,3 +34,6 @@
 # Search
 1. The search will be also based on selecting a cluster (default cluster is a cluster with tracks if any).
 2. The result of the search is an array of `SearchResult` objects that will contain a map of object-types to objects.
+
+_# Playground_
+_1. It would be nice to have a "playground mode" where admins can experiment on metadata (references, mappings, so on) without affecting search results for the users before they commit changes._
