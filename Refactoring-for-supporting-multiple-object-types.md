@@ -5,9 +5,10 @@
 1. When we crawl data, we store it as is, potentially multiple object-types (e.g. "dataset" and "sample" in IHEC). Object-types should be distinguished ("raw" vs. "standard") using some indicator (maybe boolean flag). 
 
 # Versioning
-1. We will use one-number version instead of three-numbers.
-2. There should be separate versions table with some metadata about versions (e.g. user, date, etc.).
-3. We tag a version with a type of operation (crawling, mapping, curation, etc.).
+1. We will for now use one-number version instead of three-numbers.
+2. The version in the database table should be a string, so that we easily can change into for instance a two-number version scheme, e.g. "crawl.modification". Sveinung finds this more intuitive.
+3. There should be separate versions table with some metadata about versions (e.g. user, date, etc.).
+4. We tag a version with a type of operation (crawling, mapping, curation, etc.).
 
 # Object-types
 1. We have a table for object-types.
