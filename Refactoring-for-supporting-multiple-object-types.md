@@ -5,7 +5,7 @@
 1. When we crawl data, we store it as is, potentially multiple object-types (e.g. "dataset" and "sample" in IHEC). Object-types should be distinguished ("raw" vs. "standard") using some indicator (maybe boolean flag). 
 
 # Versioning
-1. We will use one-number version instead of three-numbers. 
+1. We will use one-number version instead of three-numbers.
 2. There should be separate versions table with some metadata about versions (e.g. user, date, etc.).
 3. We tag a version with a type of operation (crawling, mapping, curation, etc.).
 
@@ -22,3 +22,10 @@
 1. We use the same table for raw data and standard data. All object-types are there.
 2. We use table per hub.
 3. 
+
+# TrackFind object-type
+1. Contains some TrackFind-related metadata, e.g. version, references, etc.
+2. The version is not injected to objects anymore. 
+
+# Search
+1. The result of the search is an array of `SearchResult` objects that will contain map of object-types to objects.
