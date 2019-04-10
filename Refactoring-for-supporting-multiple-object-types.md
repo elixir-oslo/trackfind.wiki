@@ -27,4 +27,4 @@
 2. The version is not injected to objects anymore. 
 
 # Search
-1. The result of the search is an array of `SearchResult` objects that will contain map of object-types to objects.
+1. The result of the search is an array of `SearchResult` objects that will contain a map of object-types to objects.
