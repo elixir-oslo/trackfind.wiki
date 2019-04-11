@@ -19,7 +19,6 @@
 # References
 1. We have a table for references.
 2. References table contains 4 columns: "from object-type", "from attribute", "to object-type", "to attribute".
-3. _Should we version references?_
 
 # Process of mapping
 1. We use the same table for raw data and standard data. All object-types objects are there.
