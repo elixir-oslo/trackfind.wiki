@@ -1,4 +1,4 @@
-## Apr 9-10, 2019
+## Apr 3 + 9-11, 2019
 ### Present: Dmytro, Sveinung
 
 ![](https://habrastorage.org/webt/4t/gd/bm/4tgdbmsm-jtxeyzpbihzwa3hzdc.png)
