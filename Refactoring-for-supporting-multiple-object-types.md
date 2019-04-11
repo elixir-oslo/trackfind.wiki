@@ -19,11 +19,12 @@
 
 > # Idea for object table redundancy optimization
 > 1. Define an additional table "tf_object_storage", with columns (id, sha256, json_content). 
-> 2. The sha256 column is a SHA256 hash of the json_content and has the additional constraint that it should be unique within the table. SHA256 collisions is extremely improbable. [SHA256 hashes can be made by postgres](https://stackoverflow.com/questions/13683533/hash-a-column-in-postgres-using-sha-256)
-> 3. Instead of the tf_objects table storing the JSON content, it has the foreign key of the object in the "tf_object_storage" table. 
-> 4. Whenever a new object is created, one tries to add it to the "tf_object_storage" table, and if it fails, one instead uses the id of the existing object as the foreign key in the "tf_objects" table.
-> 5. One could potentially only use the sha256 column as the foreign key and remove the id altogether. However the space saved by using an integer key might be worth the extra complication (4/8 bytes instead of 256 for each object).
-> 6. Since queries are done on a materialized view of the latest version of the data in a hub, the extra join between the two tables should have no performance penalty.
+> 2. The "sha256" column is a SHA256 hash of the json_content and has the additional constraint that it should be unique within the table. SHA256 collisions is extremely improbable. [SHA256 hashes can be made by postgres](https://stackoverflow.com/questions/13683533/hash-a-column-in-postgres-using-sha-256)
+> 3. The "json_content" columns likely has to be of type "jsonb" in order to handle textually different, but logically equal, json contents as equal. See [this StackExchange question](https://stackoverflow.com/questions/53148719/how-to-use-unique-constraint-for-json-type-in-postgresql)
+> 4. Instead of the tf_objects table storing the JSON content, it has the foreign key of the object in the "tf_object_storage" table. 
+> 5. Whenever a new object is created, one tries to add it to the "tf_object_storage" table, and if it fails, one instead uses the id of the existing object as the foreign key in the "tf_objects" table.
+> 6. One could potentially only use the sha256 column as the foreign key and remove the id altogether. However the space saved by using an integer key might be worth the extra complication (4/8 bytes instead of 256 for each object).
+> 7. Since queries are done on a materialized view of the latest version of the data in a hub, the extra join between the two tables should have no performance penalty.
 
 # Object-types
 1. We have a table for object-types.
