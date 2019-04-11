@@ -4,7 +4,8 @@
 ![](https://habrastorage.org/webt/4t/gd/bm/4tgdbmsm-jtxeyzpbihzwa3hzdc.png)
 
 # Crawling
-1. When we crawl data, we store it as is, potentially multiple object-types (e.g. "dataset" and "sample" in IHEC). Object-types should be distinguished ("raw" vs. "standard") using some indicator (maybe boolean flag). 
+1. When we crawl data, we store it as is, potentially multiple object-types (e.g. "dataset" and "sample" in IHEC). Object-types should be distinguished ("raw" vs. "standard") using some indicator (maybe boolean flag).
+
 
 # Versioning
 1. We will for now use one-number version instead of three-numbers.
@@ -12,17 +13,27 @@
 3. There should be separate versions table with some metadata about versions (e.g. user, date, etc.).
 4. We tag a version with a type of operation (crawling, mapping, curation, etc.).
 
+# Objects
+1. An object contains the JSON content.
+2. The database id of an object is not used for search purposes. Rather, one searches using identifiers potentially defined within the JSON content.
+3. When a new version is created (by crawling or mapping), new objects are created, even if they are direct copies of previous objects. Redundancy can potentially be reduced by later optimizations, if needed. 
+
 # Object-types
 1. We have a table for object-types.
-2. There are "standard" (defined by the schema) object-types and "dynamic" object-types (defined by the hub).
+2. There are "standard" (defined by the schema) object-types and "raw" object-types (defined by the hub).
+3. Raw object-types are added by the crawler. Standard object types are added in a yet-to-be defined process connected to the mapping process.
 
 # References
 1. We have a table for references.
 2. References table contains 4 columns: "from object-type", "from attribute", "to object-type", "to attribute".
+3. References are either manually defined (for connecting raw object-types), or defined by the standard JSON schema (for standard object-types)
 
 # Process of mapping
 1. We use the same table for raw data and standard data. All object-types objects are there.
 2. We generate a list of sets of all connected object-types (based upon the `tf_references` table). Users select one of those clusters to be used as an input to the script. 
+3. Mappings are (for now) the same as before: static or dynamic.
+> 4. Perhaps change name into modification?
+> 5. In order to easy support copying unaltered objects from a previous version (e.g. crawled version) to a modified version (standardized), one should perhaps define it as a separate modification that the user needs to apply manually, similarly to a mapping of dynamic script. Perhaps curation can later be modelled in the same way?]
 
 # Versioning of metadata (references, mappings, etc.)
 1. Metadata will be also versioned. Versions live in the same table (`tf_versions`). 
@@ -37,5 +48,5 @@
 1. The search will be also based on selecting a cluster (default cluster is a cluster with tracks if any).
 2. The result of the search is an array of `SearchResult` objects that will contain a map of object-types to objects.
 
-# Playground
-_1. It would be nice to have a "playground mode" where admins can experiment on metadata (references, mappings, so on) without affecting search results for the users before they commit changes._
+> # Playground
+> 1. It would be nice to have a "playground mode" where admins can experiment on metadata (references, mappings, so on) without affecting search results for the users before they commit changes.
