@@ -21,7 +21,7 @@
 > 1. Define an additional table "tf_object_storage", with columns (sha256, json_content). 
 > 2. The "sha256" column is a SHA256 hash of the json_content and is the primary key (thus unique within the table). SHA256 collisions is extremely improbable. [SHA256 hashes can be made by postgres](https://stackoverflow.com/questions/13683533/hash-a-column-in-postgres-using-sha-256)
 > 3. The "json_content" columns should be of type "jsonb" in order to handle textually different, but logically equal, json contents as equal. See [this StackExchange question](https://stackoverflow.com/questions/53148719/how-to-use-unique-constraint-for-json-type-in-postgresql)
-> 4. Whenever a new object is created, one checks whether the sha256 hash is already in the "tf_object_storage" table. If not, add the JSON content there.Independently of this, the sha256 hash is added as the foreign key in the "tf_objects" table.
+> 4. Whenever a new object is created, one checks whether the sha256 hash is already in the "tf_object_storage" table. If not, add the JSON content there. Independently of this, the sha256 hash is added as the foreign key in the "tf_objects" table.
 > 5. One could potentially add an extra bigint "id" column to use as the primary key in the "tf_objects_storage" table. The "sha256" columnt should then have an additional "unique" constraint. However the space saved by using an integer is probably not worth the extra complication (24 bytes instead of 272 for each object).
 > 6. Since queries are done on a materialized view of the latest version of the data in a hub, the extra join between the two tables should have no performance penalty.
 
