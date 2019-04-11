@@ -6,7 +6,6 @@
 # Crawling
 1. When we crawl data, we store it as is, potentially multiple object-types (e.g. "dataset" and "sample" in IHEC). Object-types should be distinguished ("raw" vs. "standard") using some indicator (maybe boolean flag).
 
-
 # Versioning
 1. We will for now use one-number version instead of three-numbers.
 2. The version in the database table should be a string, so that we easily can change into for instance a two-number version scheme, e.g. "crawl.modification". Sveinung finds this more intuitive.
@@ -33,7 +32,7 @@
 2. We generate a list of sets of all connected object-types (based upon the `tf_references` table). Users select one of those clusters to be used as an input to the script. 
 3. Mappings are (for now) the same as before: static or dynamic.
 > 4. Perhaps change name into modification?
-> 5. In order to easy support copying unaltered objects from a previous version (e.g. crawled version) to a modified version (standardized), one should perhaps define it as a separate modification that the user needs to apply manually, similarly to a mapping of dynamic script. Perhaps curation can later be modelled in the same way?]
+> 5. In order to easy support copying unaltered objects from a previous version (e.g. crawled version) to a modified version (standardized), one should perhaps define it as a separate modification that the user needs to apply manually, similarly to a mapping or dynamic script. Perhaps curation can later be modelled in the same way?]
 
 # Versioning of metadata (references, mappings, etc.)
 1. Metadata will be also versioned. Versions live in the same table (`tf_versions`). 
