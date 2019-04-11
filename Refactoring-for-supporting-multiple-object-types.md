@@ -1,6 +1,8 @@
 ## Apr 9-10, 2019
 ### Present: Dmytro, Sveinung
 
+![](https://habrastorage.org/webt/4t/gd/bm/4tgdbmsm-jtxeyzpbihzwa3hzdc.png)
+
 # Crawling
 1. When we crawl data, we store it as is, potentially multiple object-types (e.g. "dataset" and "sample" in IHEC). Object-types should be distinguished ("raw" vs. "standard") using some indicator (maybe boolean flag). 
 
